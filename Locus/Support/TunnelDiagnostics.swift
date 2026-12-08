@@ -118,7 +118,7 @@ final class TunnelDiagnostics: ObservableObject {
         let once = ResumeOnce()
 
         return await withCheckedContinuation { continuation in
-            func finish(_ result: ProbeResult) {
+            @Sendable func finish(_ result: ProbeResult) {
                 guard once.claim() else { return }
                 connection.cancel()
                 continuation.resume(returning: result)
