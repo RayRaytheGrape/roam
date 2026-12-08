@@ -10,8 +10,16 @@ struct RoutePlannerSheet: View {
     var onImportGPX: () -> Void
     var onExportGPX: () -> Void
     var onUseDrawn: () -> Void
+    var onDrivePlanned: (DrivePlan) -> Void = { _ in }
 
     @EnvironmentObject private var session: SpoofSession
+    @EnvironmentObject private var pairing: PairingStore
+    @State private var drivePlan: DrivePlan?
+    @State private var isPlanningDrive = false
+    @State private var driveError: String?
+    @State private var leaveLater = false
+    @State private var departAt = Date().addingTimeInterval(15 * 60)
+    @AppStorage(DrivePlanner.useOSMKey) private var useOpenStreetMap = true
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -40,6 +48,46 @@ struct RoutePlannerSheet: View {
                         }
                     }
                     .disabled(isRouting)
+                }
+
+                Section {
+                    Button {
+                        planDrive()
+                    } label: {
+                        if isPlanningDrive {
+                            HStack { ProgressView(); Text("Planning route, finding traffic lights…") }
+                        } else {
+                            Label(drivePlan == nil ? "Plan realistic drive" : "Re-plan drive", systemImage: "car.side.fill")
+                        }
+                    }
+                    .disabled(isPlanningDrive || end == nil)
+
+                    if let drivePlan {
+                        Text(drivePlan.summary)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+
+                        Toggle("Leave later", isOn: $leaveLater)
+                        if leaveLater {
+                            DatePicker("Depart at", selection: $departAt, in: Date()..., displayedComponents: [.date, .hourAndMinute])
+                        }
+
+                        Button {
+                            session.startDrive(drivePlan, departAt: leaveLater ? departAt : nil, pairing: pairing)
+                            dismiss()
+                        } label: {
+                            Label(leaveLater ? "Schedule drive" : "Start drive now", systemImage: leaveLater ? "clock.fill" : "play.fill")
+                                .font(.body.weight(.semibold))
+                        }
+                    }
+                    if let driveError {
+                        Text(driveError).font(.footnote).foregroundStyle(LocusTheme.statusBad)
+                    }
+                    Toggle("Stop at real traffic lights", isOn: $useOpenStreetMap)
+                } header: {
+                    Text("Realistic drive")
+                } footer: {
+                    Text("Drives the Apple Maps route at real road speeds: accelerates, brakes, slows for corners, waits at red lights and stop signs, and takes about as long as Apple's ETA. Traffic-light positions come from OpenStreetMap. Only the route's bounding box is sent to overpass-api.de. Turn that off to stop at some turns instead.")
                 }
 
                 Section("Play / draw / GPX") {
@@ -71,6 +119,25 @@ struct RoutePlannerSheet: View {
                     Button("Done") { dismiss() }
                 }
             }
+        }
+    }
+
+    private func planDrive() {
+        guard let from = start ?? session.simulated ?? session.pin, let to = end else {
+            driveError = "Set a start and end first."
+            return
+        }
+        isPlanningDrive = true
+        driveError = nil
+        Task {
+            do {
+                let plan = try await DrivePlanner.plan(from: from, to: to)
+                drivePlan = plan
+                onDrivePlanned(plan)
+            } catch {
+                driveError = error.localizedDescription
+            }
+            isPlanningDrive = false
         }
     }
 

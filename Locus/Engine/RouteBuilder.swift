@@ -17,7 +17,7 @@ enum RouteBuilder {
         let directions = MKDirections(request: request)
         let response = try await directions.calculate()
         guard let route = response.routes.first else {
-            throw NSError(domain: "Locus", code: 1, userInfo: [NSLocalizedDescriptionKey: "No route found"])
+            throw NSError(domain: "Roam", code: 1, userInfo: [NSLocalizedDescriptionKey: "No route found"])
         }
         return sample(polyline: route.polyline, every: 12)
     }
@@ -79,15 +79,15 @@ enum GPXCodec {
             }
         }
         guard !coords.isEmpty else {
-            throw NSError(domain: "Locus", code: 2, userInfo: [NSLocalizedDescriptionKey: "No track points found in GPX"])
+            throw NSError(domain: "Roam", code: 2, userInfo: [NSLocalizedDescriptionKey: "No track points found in GPX"])
         }
         return coords
     }
 
-    static func export(_ coordinates: [CLLocationCoordinate2D], name: String = "Locus Route") -> String {
+    static func export(_ coordinates: [CLLocationCoordinate2D], name: String = "Roam Route") -> String {
         var body = """
         <?xml version="1.0" encoding="UTF-8"?>
-        <gpx version="1.1" creator="Locus" xmlns="http://www.topografix.com/GPX/1/1">
+        <gpx version="1.1" creator="Roam" xmlns="http://www.topografix.com/GPX/1/1">
           <trk>
             <name>\(name)</name>
             <trkseg>

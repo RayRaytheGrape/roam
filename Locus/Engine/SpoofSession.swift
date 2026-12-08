@@ -82,6 +82,31 @@ final class SpoofSession: ObservableObject {
     @Published var favorites: [SavedPlace] = []
     @Published var recents: [SavedPlace] = []
 
+    /// Last engine failure, for the diagnostics banner (more specific than `lastError`).
+    @Published var lastEngineError: LocationEngineError?
+    /// Bumped when a teleport fails before anything was spoofed, so the UI can open the fix sheet.
+    @Published var startFailureCount = 0
+    /// Why we're currently reconnecting (e.g. "Wi‑Fi → Cellular").
+    @Published var reconnectReason: String?
+    /// Set each time the spoof was automatically restored after a drop.
+    @Published var lastRecovery: Date?
+    /// Realistic drive in progress or scheduled.
+    @Published var drive: DriveState?
+
+    struct DriveState {
+        let plan: DrivePlan
+        var departAt: Date?
+        var startedAt: Date?
+        var sample: DriveProfile.Sample?
+
+        var isWaitingToDepart: Bool { startedAt == nil }
+    }
+
+    let network = NetworkWatcher()
+    private var reconnectTask: Task<Void, Never>?
+    private var pairingPath: String?
+    private var dropNotified = false
+
     private var resendTimer: Timer?
     private var healthTimer: Timer?
     private var joystickTimer: Timer?
@@ -96,6 +121,9 @@ final class SpoofSession: ObservableObject {
     init() {
         favorites = SavedPlace.load(key: favoritesKey)
         recents = SavedPlace.load(key: recentsKey)
+        network.onChange = { [weak self] old, new in
+            self?.networkChanged(from: old, to: new)
+        }
     }
 
     var isSpoofing: Bool {
@@ -116,6 +144,10 @@ final class SpoofSession: ObservableObject {
     func stop(pairing: PairingStore) {
         routeTask?.cancel()
         routeTask = nil
+        drive = nil
+        reconnectTask?.cancel()
+        reconnectTask = nil
+        reconnectReason = nil
         stopJoystick()
         stopResend()
         stopHealth()
@@ -183,6 +215,7 @@ final class SpoofSession: ObservableObject {
     func followRoute(_ coordinates: [CLLocationCoordinate2D], pairing: PairingStore) {
         guard pairing.hasPairingFile, coordinates.count >= 2 else { return }
         routeTask?.cancel()
+        drive = nil
         stopJoystick()
         let mode = travelMode
         routeTask = Task { [weak self] in
@@ -288,6 +321,14 @@ final class SpoofSession: ObservableObject {
     }
 
     private func apply(_ coordinate: CLLocationCoordinate2D, pairing: PairingStore, markRecent: Bool) {
+        pairingPath = pairing.pairingPath
+        // While a reconnect is running, just move the target; the reconnect applies the latest one.
+        if reconnectTask != nil {
+            simulated = coordinate
+            pin = coordinate
+            if markRecent { pushRecent(coordinate) }
+            return
+        }
         if status == .idle || status.isDropped {
             status = .connecting
         }
@@ -305,6 +346,8 @@ final class SpoofSession: ObservableObject {
             pin = coordinate
             status = .active
             lastError = nil
+            lastEngineError = nil
+            dropNotified = false
             beginBackground()
             locationKeeper.start()
             startResend(pairing: pairing)
@@ -313,14 +356,173 @@ final class SpoofSession: ObservableObject {
                 pushRecent(coordinate)
             }
         case .failure(let error):
-            lastError = error.localizedDescription
+            lastEngineError = error
             if simulated != nil {
-                status = .dropped(error.localizedDescription)
-                postDropNotification(error.localizedDescription)
+                // We were spoofing: keep the new target and recover in the background.
+                simulated = coordinate
+                pin = coordinate
+                scheduleReconnect(reason: "Connection lost")
             } else {
+                // First teleport failed: the diagnostics sheet explains the exact fix.
                 status = .idle
+                startFailureCount += 1
             }
         }
+    }
+
+    // MARK: - Automatic recovery
+
+    /// Rebuilds the developer tunnel with backoff and re-applies the current coordinate.
+    /// Safe to call repeatedly; only one reconnect runs at a time.
+    func scheduleReconnect(reason: String) {
+        guard simulated != nil, reconnectTask == nil, pairingPath != nil else { return }
+        status = .reconnecting
+        reconnectReason = reason
+        reconnectTask = Task { [weak self] in
+            // ~5 minutes of attempts, quick at first (most handovers settle within seconds).
+            let delays: [Double] = [0, 1, 2, 3, 5, 8, 13, 20, 30, 30, 45, 60, 60]
+            for delay in delays {
+                if delay > 0 { try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000)) }
+                guard let self, !Task.isCancelled else { return }
+                guard let target = self.simulated, let path = self.pairingPath else { break }
+                await LocationEngine.reset()
+                let result = await LocationEngine.setAsync(
+                    latitude: target.latitude,
+                    longitude: target.longitude,
+                    pairingPath: path,
+                    deviceIP: TunnelConfig.targetIP
+                )
+                guard !Task.isCancelled else { return }
+                switch result {
+                case .success:
+                    // A drive/joystick may have moved the target while we were connecting.
+                    if let latest = self.simulated, latest.latitude != target.latitude || latest.longitude != target.longitude {
+                        _ = await LocationEngine.setAsync(latitude: latest.latitude, longitude: latest.longitude,
+                                                          pairingPath: path, deviceIP: TunnelConfig.targetIP)
+                    }
+                    let wasNotified = self.dropNotified
+                    self.reconnectTask = nil
+                    self.reconnectReason = nil
+                    self.status = .active
+                    self.lastEngineError = nil
+                    self.lastRecovery = Date()
+                    self.dropNotified = false
+                    if wasNotified || UIApplication.shared.applicationState != .active {
+                        self.postInfoNotification(title: "Location restored", body: "Reconnected after: \(reason).")
+                    }
+                    return
+                case .failure(let error):
+                    self.lastEngineError = error
+                }
+            }
+            guard let self, !Task.isCancelled else { return }
+            self.reconnectTask = nil
+            let message = self.lastEngineError?.localizedDescription ?? "Couldn't reconnect."
+            self.status = .dropped(message)
+            if !self.dropNotified {
+                self.dropNotified = true
+                self.postDropNotification(message)
+            }
+        }
+    }
+
+    /// Checks the existing session still answers; reconnects if not. Call on foreground.
+    func verifyConnection() {
+        guard let sim = simulated, reconnectTask == nil else { return }
+        if status.isDropped {
+            scheduleReconnect(reason: "Retrying")
+            return
+        }
+        guard status == .active else { return }
+        Task {
+            let alive = await LocationEngine.ping(latitude: sim.latitude, longitude: sim.longitude)
+            if !alive {
+                scheduleReconnect(reason: "Connection lost")
+            }
+        }
+    }
+
+    private func networkChanged(from old: NetworkWatcher.Snapshot, to new: NetworkWatcher.Snapshot) {
+        guard simulated != nil, isSpoofing || status.isDropped else { return }
+        guard new.satisfied else {
+            // Nothing to reconnect over yet; we'll get another callback when it comes back.
+            return
+        }
+        let reason = old.satisfied ? "\(old.label) → \(new.label)" : "Network back (\(new.label))"
+        Task {
+            // Give LocalDevVPN a moment to re-home its tunnel. A write to a socket that died in
+            // the handover often only fails on the 2nd send, so probe twice before trusting it.
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            for attempt in 0..<2 {
+                guard let sim = simulated, reconnectTask == nil else { return }
+                if status.isDropped {
+                    scheduleReconnect(reason: reason)
+                    return
+                }
+                let alive = await LocationEngine.ping(latitude: sim.latitude, longitude: sim.longitude)
+                if !alive {
+                    scheduleReconnect(reason: reason)
+                    return
+                }
+                if attempt == 0 { try? await Task.sleep(nanoseconds: 2_500_000_000) }
+            }
+        }
+    }
+
+    // MARK: - Realistic drive
+
+    /// Parks at the route start, optionally waits until `departAt`, then drives the plan in
+    /// real time (wall-clock based, so a brief suspension catches up instead of lagging).
+    func startDrive(_ plan: DrivePlan, departAt: Date?, pairing: PairingStore) {
+        guard pairing.hasPairingFile else {
+            lastError = "Pair your iPhone in Settings first."
+            return
+        }
+        routeTask?.cancel()
+        stopJoystick()
+        let departure = departAt.flatMap { $0 > Date().addingTimeInterval(5) ? $0 : nil }
+        drive = DriveState(plan: plan, departAt: departure, startedAt: nil, sample: nil)
+        routeTask = Task { [weak self] in
+            guard let self else { return }
+            self.apply(plan.profile.sample(at: 0).coordinate, pairing: pairing, markRecent: true)
+            guard self.isSpoofing else {
+                // Couldn't even park at the start; the diagnostics sheet explains why.
+                self.drive = nil
+                return
+            }
+            if let departure {
+                while Date() < departure {
+                    guard !Task.isCancelled else { return }
+                    let wait = min(5, max(0.2, departure.timeIntervalSinceNow))
+                    try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+                }
+                guard !Task.isCancelled else { return }
+                if UIApplication.shared.applicationState != .active {
+                    self.postInfoNotification(title: "Departing now", body: plan.summary)
+                }
+            }
+            let began = Date()
+            self.drive?.startedAt = began
+            while !Task.isCancelled {
+                let sample = plan.profile.sample(at: Date().timeIntervalSince(began))
+                self.drive?.sample = sample
+                self.apply(sample.coordinate, pairing: pairing, markRecent: false)
+                if sample.finished { break }
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+            }
+            guard !Task.isCancelled else { return }
+            self.drive = nil
+            if UIApplication.shared.applicationState != .active {
+                self.postInfoNotification(title: "Arrived", body: "The drive finished. You're parked at the destination.")
+            }
+        }
+    }
+
+    /// Stops the drive where it is (the spoof stays active at the current point).
+    func cancelDrive() {
+        routeTask?.cancel()
+        routeTask = nil
+        drive = nil
     }
 
     private func tickJoystick(pairing: PairingStore) {
@@ -340,13 +542,11 @@ final class SpoofSession: ObservableObject {
         resendTimer?.invalidate()
         resendTimer = Timer.scheduledTimer(withTimeInterval: 8, repeats: true) { [weak self] _ in
             Task { @MainActor in
-                guard let self, let sim = self.simulated else { return }
-                _ = LocationEngine.set(
-                    latitude: sim.latitude,
-                    longitude: sim.longitude,
-                    pairingPath: pairing.pairingPath,
-                    deviceIP: TunnelConfig.targetIP
-                )
+                guard let self, let sim = self.simulated, self.status == .active, self.reconnectTask == nil else { return }
+                let alive = await LocationEngine.ping(latitude: sim.latitude, longitude: sim.longitude)
+                if !alive {
+                    self.scheduleReconnect(reason: "Developer connection lost")
+                }
             }
         }
     }
@@ -358,15 +558,14 @@ final class SpoofSession: ObservableObject {
 
     private func startHealth(pairing: PairingStore) {
         healthTimer?.invalidate()
-        healthTimer = Timer.scheduledTimer(withTimeInterval: 12, repeats: true) { [weak self] _ in
+        healthTimer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
             Task { @MainActor in
-                guard let self, let sim = self.simulated else { return }
-                if case .dropped = self.status {
-                    self.status = .reconnecting
-                    self.apply(sim, pairing: pairing, markRecent: false)
-                } else if !LocationEngine.isSessionActive, self.isSpoofing {
-                    self.status = .reconnecting
-                    self.apply(sim, pairing: pairing, markRecent: false)
+                // Keeps retrying slowly after the fast backoff gives up (e.g. VPN off for a while).
+                guard let self, self.simulated != nil, self.reconnectTask == nil else { return }
+                if self.status.isDropped {
+                    self.scheduleReconnect(reason: "Retrying")
+                } else if !LocationEngine.isSessionActive, self.status == .active {
+                    self.scheduleReconnect(reason: "Connection lost")
                 }
             }
         }
@@ -412,11 +611,20 @@ final class SpoofSession: ObservableObject {
         backgroundTask = .invalid
     }
 
+    private func postInfoNotification(title: String, body: String) {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        UNUserNotificationCenter.current().add(
+            UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
+        )
+    }
+
     private func postDropNotification(_ message: String) {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
         let content = UNMutableNotificationContent()
-        content.title = "Locus spoof dropped"
-        content.body = message
+        content.title = "Location dropped"
+        content.body = message + " Roam keeps retrying in the background."
         content.sound = .default
         let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
         UNUserNotificationCenter.current().add(request)

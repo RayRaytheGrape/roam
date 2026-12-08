@@ -144,6 +144,9 @@ struct MapHomeView: View {
                     routeCoords = RouteBuilder.sample(coordinates: drawnPath, every: 10)
                     drawnPath.removeAll()
                     drawMode = false
+                },
+                onDrivePlanned: { plan in
+                    routeCoords = plan.polyline
                 }
             )
             .presentationDetents([.medium, .large])
@@ -164,6 +167,8 @@ struct MapHomeView: View {
     private var topChrome: some View {
         VStack(spacing: 10) {
             StatusBarView()
+
+            ProblemBannerView()
 
             searchBar
 
@@ -407,7 +412,7 @@ struct MapHomeView: View {
             return
         }
         let gpx = GPXCodec.export(path)
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Locus-Route.gpx")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Roam-Route.gpx")
         do {
             try gpx.data(using: .utf8)?.write(to: url)
             let av = UIActivityViewController(activityItems: [url], applicationActivities: nil)

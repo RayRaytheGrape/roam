@@ -4,6 +4,7 @@ import SwiftUI
 struct LocusApp: App {
     @StateObject private var session = SpoofSession()
     @StateObject private var pairing = PairingStore()
+    @StateObject private var diagnostics = TunnelDiagnostics()
     @AppStorage(SetupGate.defaultsKey) private var setupComplete = false
 
     /// Map when setup finished, or when already paired outside this walkthrough.
@@ -25,6 +26,7 @@ struct LocusApp: App {
             }
             .environmentObject(session)
             .environmentObject(pairing)
+            .environmentObject(diagnostics)
             .preferredColorScheme(.dark)
             .onOpenURL { url in
                 handleIncoming(url)

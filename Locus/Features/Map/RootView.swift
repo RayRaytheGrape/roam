@@ -23,10 +23,13 @@ struct RootView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .roamOpenSettings)) { _ in
+            showSettings = true
+        }
         .sheet(isPresented: $showPlaces) {
             PlacesView()
         }
-        .alert("Locus", isPresented: Binding(
+        .alert("Roam", isPresented: Binding(
             get: { session.lastError != nil },
             set: { if !$0 { session.lastError = nil } }
         )) {
@@ -58,6 +61,9 @@ struct StatusBarView: View {
         case .active:
             return .status("Spoofing")
         case .reconnecting:
+            if let reason = session.reconnectReason {
+                return .status("Restoring location… (\(reason))")
+            }
             return .status("Reconnecting…")
         case .dropped(let reason):
             return .status(reason.isEmpty ? "Disconnected" : "Disconnected — \(reason)")
@@ -165,6 +171,10 @@ struct BottomControlsView: View {
 
     var body: some View {
         VStack(spacing: 12) {
+            if session.drive != nil {
+                DriveStatusCard()
+            }
+
             if session.joystickActive {
                 JoystickPad { vector in
                     session.updateJoystick(vector: vector)

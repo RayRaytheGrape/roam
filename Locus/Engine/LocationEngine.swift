@@ -76,6 +76,48 @@ enum LocationEngine {
         return result
     }
 
+    /// Same as `set`, but runs off the caller's thread — used while reconnecting so a slow
+    /// tunnel handshake never freezes the UI.
+    static func setAsync(latitude: Double, longitude: Double, pairingPath: String, deviceIP: String) async -> Result<Void, LocationEngineError> {
+        await withCheckedContinuation { continuation in
+            queue.async {
+                let code = setLocked(latitude: latitude, longitude: longitude, pairingPath: pairingPath, deviceIP: deviceIP)
+                continuation.resume(returning: code == ok ? .success(()) : .failure(.from(code: code)))
+            }
+        }
+    }
+
+    /// Drops the current tunnel without clearing the simulated location, so the next `set`
+    /// builds a fresh one (needed after a network switch: the old sockets are dead).
+    static func reset() async {
+        await withCheckedContinuation { continuation in
+            queue.async {
+                cleanup()
+                continuation.resume()
+            }
+        }
+    }
+
+    /// Cheap liveness check: re-sends the given coordinate on the existing session only.
+    /// Returns false if there is no session or the send fails (does not reconnect).
+    static func ping(latitude: Double, longitude: Double) async -> Bool {
+        await withCheckedContinuation { continuation in
+            queue.async {
+                guard let locationSimulation else {
+                    continuation.resume(returning: false)
+                    return
+                }
+                if let err = location_simulation_set(locationSimulation, latitude, longitude) {
+                    idevice_error_free(err)
+                    cleanup()
+                    continuation.resume(returning: false)
+                } else {
+                    continuation.resume(returning: true)
+                }
+            }
+        }
+    }
+
     private static func cleanup() {
         if let locationSimulation {
             location_simulation_free(locationSimulation)

@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9125F1857DCBFE958098AF5F /* DriveProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD2D2AA6880F3A02A76EE1A3 /* DriveProfile.swift */; };
+		CA638202563AF00B3BAC9C3F /* DrivePlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19800ACA1D0636FB5E1FD5B /* DrivePlanner.swift */; };
+		80F923384977834417063704 /* NetworkWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BF62B1D629B87224EE15009 /* NetworkWatcher.swift */; };
+		16AD3BF7696D0032DC4E11BD /* TunnelDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FED406CD304D637E6DAB52E /* TunnelDiagnostics.swift */; };
+		988C6A5D55AEBC9596BBD20F /* DriveStatusCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00FE4C7EEA8CF249DF575E7 /* DriveStatusCard.swift */; };
+		34BB30FEAD632D052C136DEA /* ProblemBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B610C1E502B034DD8A4D6A /* ProblemBannerView.swift */; };
 		0C78ABD1E0B70A0732F7EE2F /* PairOnDeviceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE84038C9223A84BAFFAE233 /* PairOnDeviceView.swift */; };
 		170627CC7AAA8335B2A3277F /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = D8943CD40A866E202F7964F6 /* AppIcon.icon */; };
 		1A9609434342E76342B42B54 /* LocusEasterEggView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 361C48381EA09BB299BD110E /* LocusEasterEggView.swift */; };
@@ -35,6 +41,12 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		FD2D2AA6880F3A02A76EE1A3 /* DriveProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveProfile.swift; sourceTree = "<group>"; };
+		B19800ACA1D0636FB5E1FD5B /* DrivePlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrivePlanner.swift; sourceTree = "<group>"; };
+		7BF62B1D629B87224EE15009 /* NetworkWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkWatcher.swift; sourceTree = "<group>"; };
+		6FED406CD304D637E6DAB52E /* TunnelDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelDiagnostics.swift; sourceTree = "<group>"; };
+		C00FE4C7EEA8CF249DF575E7 /* DriveStatusCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveStatusCard.swift; sourceTree = "<group>"; };
+		D9B610C1E502B034DD8A4D6A /* ProblemBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProblemBannerView.swift; sourceTree = "<group>"; };
 		03DE64DA7097F210F1075553 /* LocusApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocusApp.swift; sourceTree = "<group>"; };
 		0E1C1367D937C33DF4F1FBE6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		1FC0C702516F159A7EF6D853 /* RouteBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteBuilder.swift; sourceTree = "<group>"; };
@@ -67,6 +79,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		6A66FFEC3D2F073B2B0609F9 /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				D9B610C1E502B034DD8A4D6A /* ProblemBannerView.swift */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
 		04819CB404D166B850594890 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
@@ -123,6 +143,7 @@
 		39D1E1A92FC48FF828B78A3E /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				6A66FFEC3D2F073B2B0609F9 /* Diagnostics */,
 				36D52643D1CA99DF029BE655 /* Joystick */,
 				2C7F6D726AC574C9600B5F9A /* Map */,
 				B8E755C6C753821B2A8E141A /* Routes */,
@@ -167,6 +188,9 @@
 				AD401B2BF295561897BDABE6 /* PairableHostAdvertiser.swift */,
 				7977CA785FF0B09F4F88DE7D /* PairingStore.swift */,
 				E2BC5277FD75A01A31B9830D /* PairOnDeviceService.swift */,
+				FD2D2AA6880F3A02A76EE1A3 /* DriveProfile.swift */,
+				B19800ACA1D0636FB5E1FD5B /* DrivePlanner.swift */,
+				7BF62B1D629B87224EE15009 /* NetworkWatcher.swift */,
 				1FC0C702516F159A7EF6D853 /* RouteBuilder.swift */,
 				6DF917A85B507FDDCF382E2F /* SilentAudioKeepAlive.swift */,
 				C6C3F15BC482A2CBF13B1EA6 /* SpoofSession.swift */,
@@ -177,6 +201,7 @@
 		B67E43CBD395C80F3D3345CB /* Support */ = {
 			isa = PBXGroup;
 			children = (
+				6FED406CD304D637E6DAB52E /* TunnelDiagnostics.swift */,
 				BFAD463F53BD704A35A8E65F /* LocalDevVPN.swift */,
 				2E6BE765DFC4FB848609C8AA /* PairingDocumentPicker.swift */,
 				799094E9B1F051BEAD82D2C1 /* SavedPlace.swift */,
@@ -188,6 +213,7 @@
 		B8E755C6C753821B2A8E141A /* Routes */ = {
 			isa = PBXGroup;
 			children = (
+				C00FE4C7EEA8CF249DF575E7 /* DriveStatusCard.swift */,
 				D76779E56819A74B78236EF1 /* RoutePlannerSheet.swift */,
 			);
 			path = Routes;
@@ -302,6 +328,12 @@
 				AC1BBA0F82E89EB56800992E /* PairingStore.swift in Sources */,
 				B10A777C5622EE884A890643 /* RootView.swift in Sources */,
 				8EAFB147F0F0E2AAE207D276 /* RouteBuilder.swift in Sources */,
+				9125F1857DCBFE958098AF5F /* DriveProfile.swift in Sources */,
+				CA638202563AF00B3BAC9C3F /* DrivePlanner.swift in Sources */,
+				80F923384977834417063704 /* NetworkWatcher.swift in Sources */,
+				16AD3BF7696D0032DC4E11BD /* TunnelDiagnostics.swift in Sources */,
+				988C6A5D55AEBC9596BBD20F /* DriveStatusCard.swift in Sources */,
+				34BB30FEAD632D052C136DEA /* ProblemBannerView.swift in Sources */,
 				87B0D41458D6AF0D39C9AAA4 /* RoutePlannerSheet.swift in Sources */,
 				3F84179EF76E8AA074797361 /* SavedPlace.swift in Sources */,
 				39FCB8C0E7050B9161E600C6 /* SettingsView.swift in Sources */,
@@ -404,7 +436,7 @@
 					"-lc++",
 					"-lz",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.chrismack.locus;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.roam.app;
 				PRODUCT_NAME = Locus;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -510,7 +542,7 @@
 					"-lc++",
 					"-lz",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.chrismack.locus;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.roam.app;
 				PRODUCT_NAME = Locus;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
