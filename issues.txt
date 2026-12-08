@@ -1,0 +1,3 @@
+/Users/runner/work/roam/roam/Locus.xcodeproj: Locus: ld: warning: ignoring duplicate libraries: '-lc++', '-lidevice_ffi', '-lz'
+/Users/runner/work/roam/roam/Locus/Engine/PairOnDeviceService.swift:62:22: warning: call to main actor-isolated static method 'runBlockingAccept(outputPath:box:)' in a synchronous nonisolated context
+2026-12-08 00:24:48.071 appintentsmetadataprocessor[1553:8456] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
