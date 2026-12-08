@@ -65,6 +65,12 @@ final class TunnelDiagnostics: ObservableObject {
         if let snap = session.network.snapshot, !snap.satisfied {
             return Self.noNetwork
         }
+        // Mid-recovery the tunnel is expected to be down for a few seconds; the status bar
+        // already says "Restoring location…". Full diagnosis runs if recovery gives up.
+        if session.status == .reconnecting {
+            lastProbe = nil
+            return nil
+        }
 
         let probe = await Self.probe(host: TunnelConfig.targetIP, port: Self.remotePairingPort)
         lastProbe = probe
@@ -88,7 +94,6 @@ final class TunnelDiagnostics: ObservableObject {
         case .invalidIP?:
             return Self.badTunnelIP
         case .locationSet?, .locationClear?, .notActive?, nil:
-            if session.status == .reconnecting { return nil }
             if session.lastEngineError != nil {
                 return SetupProblem(
                     id: "generic",

@@ -14,8 +14,9 @@ struct DrivePlan {
 
     var summary: String {
         let minutes = Int((profile.duration / 60).rounded())
-        let km = profile.length / 1000
-        var parts = [String(format: "%.1f km · ~%d min", km, minutes)]
+        let miles = Locale.current.measurementSystem != .metric
+        let length = profile.length / (miles ? 1609.344 : 1000)
+        var parts = [String(format: "%.1f %@ · ~%d min", length, miles ? "mi" : "km", minutes)]
         if usedOpenStreetMap {
             parts.append("\(trafficLights) lights (\(redLights) red), \(stopSigns) stop signs")
         } else {
@@ -165,6 +166,7 @@ enum DrivePlanner {
         var request = URLRequest(url: overpassURL, timeoutInterval: 20)
         request.httpMethod = "POST"
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        request.setValue("Roam-iOS/1.0 (traffic-light lookup)", forHTTPHeaderField: "User-Agent")
         var form = URLComponents()
         form.queryItems = [URLQueryItem(name: "data", value: query)]
         request.httpBody = form.percentEncodedQuery?.data(using: .utf8)

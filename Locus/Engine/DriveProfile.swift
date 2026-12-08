@@ -52,7 +52,8 @@ struct DriveProfile {
         step: CLLocationDistance = 5,
         acceleration: Double = 1.8,
         braking: Double = 2.4,
-        lateral: Double = 2.2
+        lateral: Double = 2.2,
+        maxSpeed: CLLocationSpeed = 125 / 3.6
     ) {
         let (p, s) = Self.resample(path, step: step)
         let n = p.count
@@ -93,7 +94,7 @@ struct DriveProfile {
 
         func profile(_ k: Double) -> ([Double], [Double]) {
             guard n > 1 else { return ([0], [0]) }
-            var v = (0..<n).map { min(base[$0] * k, turn[$0]) }
+            var v = (0..<n).map { min(base[$0] * k, turn[$0], maxSpeed) }
             for i in dwell.keys { v[i] = 0 }
             v[0] = 0
             v[n - 1] = 0

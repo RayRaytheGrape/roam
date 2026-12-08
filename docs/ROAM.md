@@ -36,6 +36,10 @@ and what's still only designed.
 - Playback is driven by the wall clock at 1 Hz, so a brief suspension catches up instead of lagging.
 - **Leave later**: Roam parks at the start, counts down, then departs, with notifications on
   departure and arrival.
+- **Pause / resume** mid-drive (the location stays parked while paused). Speed is capped at
+  125 km/h. Speed and distance are shown in mph/miles where the device locale isn't metric.
+- A manual teleport or the joystick takes over from a running drive. Changing the route's
+  start or end throws away a stale plan.
 - `docs/drive_proto.py` is a line-for-line Python reference of `DriveProfile`. Run it to see
   speeds, stop time and calibration on a synthetic route.
 
@@ -46,7 +50,9 @@ Checks run in the order a user would fix them: pairing → LocalDevVPN installed
 network present → TCP probe to the tunnel peer (`10.7.0.1:49152`) → the engine's own error. Each
 result is a banner under the status bar, and tapping it opens numbered steps plus a one-tap action
 (Open LocalDevVPN, Re-pair, Open iOS Settings…). The banner re-checks every 4 s, clears itself once
-fixed, and opens automatically when a first teleport fails.
+fixed, and opens automatically when a first teleport fails. During automatic recovery it stays
+quiet: the status bar shows "Restoring location…" and a full diagnosis runs only if recovery gives
+up. Settings → Tunnel → **Run connection check** runs the same checks on demand.
 
 | Detected | Banner |
 |---|---|

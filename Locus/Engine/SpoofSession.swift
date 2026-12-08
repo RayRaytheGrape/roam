@@ -98,8 +98,18 @@ final class SpoofSession: ObservableObject {
         var departAt: Date?
         var startedAt: Date?
         var sample: DriveProfile.Sample?
+        var pausedAt: Date?
+        var pausedTotal: TimeInterval = 0
 
         var isWaitingToDepart: Bool { startedAt == nil }
+        var isPaused: Bool { pausedAt != nil }
+
+        /// Seconds of route progress, excluding pauses.
+        func elapsed(at now: Date) -> TimeInterval {
+            guard let startedAt else { return 0 }
+            let end = pausedAt ?? now
+            return max(0, end.timeIntervalSince(startedAt) - pausedTotal)
+        }
     }
 
     let network = NetworkWatcher()
@@ -137,6 +147,10 @@ final class SpoofSession: ObservableObject {
             lastError = "Import an RPPairing file in Settings first."
             return
         }
+        // A manual teleport takes over from any running drive / route.
+        routeTask?.cancel()
+        routeTask = nil
+        drive = nil
         pin = coordinate
         apply(coordinate, pairing: pairing, markRecent: true)
     }
@@ -189,6 +203,9 @@ final class SpoofSession: ObservableObject {
             lastError = "Drop a pin or teleport somewhere before using the joystick."
             return
         }
+        routeTask?.cancel()
+        routeTask = nil
+        drive = nil
         if simulated == nil {
             apply(start, pairing: pairing, markRecent: false)
         }
@@ -480,6 +497,7 @@ final class SpoofSession: ObservableObject {
         }
         routeTask?.cancel()
         stopJoystick()
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
         let departure = departAt.flatMap { $0 > Date().addingTimeInterval(5) ? $0 : nil }
         drive = DriveState(plan: plan, departAt: departure, startedAt: nil, sample: nil)
         routeTask = Task { [weak self] in
@@ -501,10 +519,15 @@ final class SpoofSession: ObservableObject {
                     self.postInfoNotification(title: "Departing now", body: plan.summary)
                 }
             }
-            let began = Date()
-            self.drive?.startedAt = began
+            self.drive?.startedAt = Date()
             while !Task.isCancelled {
-                let sample = plan.profile.sample(at: Date().timeIntervalSince(began))
+                guard let state = self.drive else { return }
+                if state.isPaused {
+                    // Hold position; keep-alive timers keep the spoof applied.
+                    try? await Task.sleep(nanoseconds: 500_000_000)
+                    continue
+                }
+                let sample = plan.profile.sample(at: state.elapsed(at: Date()))
                 self.drive?.sample = sample
                 self.apply(sample.coordinate, pairing: pairing, markRecent: false)
                 if sample.finished { break }
@@ -516,6 +539,19 @@ final class SpoofSession: ObservableObject {
                 self.postInfoNotification(title: "Arrived", body: "The drive finished. You're parked at the destination.")
             }
         }
+    }
+
+    /// Pauses / resumes the drive in place (e.g. a "parked" break mid-trip).
+    func toggleDrivePause() {
+        guard var state = drive, state.startedAt != nil else { return }
+        if let pausedAt = state.pausedAt {
+            state.pausedTotal += Date().timeIntervalSince(pausedAt)
+            state.pausedAt = nil
+        } else {
+            state.pausedAt = Date()
+            state.sample?.speed = 0
+        }
+        drive = state
     }
 
     /// Stops the drive where it is (the spoof stays active at the current point).

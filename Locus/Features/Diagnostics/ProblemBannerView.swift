@@ -8,6 +8,8 @@ struct ProblemBannerView: View {
     @EnvironmentObject private var pairing: PairingStore
     @Environment(\.scenePhase) private var scenePhase
     @State private var showDetail = false
+    /// Last problem shown, so the open sheet doesn't vanish if a re-check briefly clears it.
+    @State private var shownProblem: SetupProblem?
 
     var body: some View {
         Group {
@@ -35,11 +37,16 @@ struct ProblemBannerView: View {
                 }
                 .buttonStyle(.plain)
                 .transition(.move(edge: .top).combined(with: .opacity))
-                .sheet(isPresented: $showDetail) {
-                    ProblemDetailSheet(problem: problem)
-                        .presentationDetents([.medium, .large])
-                }
             }
+        }
+        .sheet(isPresented: $showDetail) {
+            if let problem = diagnostics.problem ?? shownProblem {
+                ProblemDetailSheet(problem: problem)
+                    .presentationDetents([.medium, .large])
+            }
+        }
+        .onChange(of: diagnostics.problem) { _, problem in
+            if let problem { shownProblem = problem }
         }
         .animation(.snappy, value: diagnostics.problem)
         .task { await recheck() }
@@ -54,7 +61,12 @@ struct ProblemBannerView: View {
         .onChange(of: session.startFailureCount) { _, _ in
             Task {
                 await recheck()
-                if diagnostics.problem != nil { showDetail = true }
+                if diagnostics.problem != nil {
+                    showDetail = true
+                } else if let error = session.lastEngineError {
+                    // Nothing specific found: still say what failed.
+                    session.lastError = error.localizedDescription
+                }
             }
         }
         // While a problem is showing, keep re-checking so it clears itself once fixed.

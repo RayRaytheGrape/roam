@@ -20,6 +20,15 @@ struct DriveStatusCard: View {
                             .foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 6)
+                    if !drive.isWaitingToDepart {
+                        Button {
+                            session.toggleDrivePause()
+                        } label: {
+                            Image(systemName: drive.isPaused ? "play.fill" : "pause.fill")
+                        }
+                        .font(.footnote.weight(.bold))
+                        .buttonStyle(.bordered)
+                    }
                     Button("End") { session.cancelDrive() }
                         .font(.footnote.weight(.bold))
                         .buttonStyle(.bordered)
@@ -32,6 +41,7 @@ struct DriveStatusCard: View {
 
     private func icon(_ drive: SpoofSession.DriveState) -> String {
         if drive.isWaitingToDepart { return "clock.fill" }
+        if drive.isPaused { return "parkingsign.circle.fill" }
         switch drive.sample?.holding {
         case .trafficLight?: return "light.beacon.max.fill"
         case .stopSign?: return "octagon.fill"
@@ -47,13 +57,16 @@ struct DriveStatusCard: View {
             }
             return "Starting…"
         }
+        if drive.isPaused { return "Paused (parked)" }
         switch drive.sample?.holding {
         case .trafficLight?: return "Waiting at a red light"
         case .stopSign?: return "Stop sign"
         case .turn?: return "Stopped"
         case nil:
-            let kmh = Int(((drive.sample?.speed ?? 0) * 3.6).rounded())
-            return "Driving · \(kmh) km/h"
+            let speed = drive.sample?.speed ?? 0
+            return usesMiles
+                ? "Driving · \(Int((speed * 2.23694).rounded())) mph"
+                : "Driving · \(Int((speed * 3.6).rounded())) km/h"
         }
     }
 
@@ -63,10 +76,16 @@ struct DriveStatusCard: View {
             let wait = max(0, departAt.timeIntervalSince(now))
             return "Departs in \(format(wait)) · trip ~\(format(profile.duration))"
         }
-        guard let started = drive.startedAt else { return drive.plan.summary }
-        let remaining = max(0, profile.duration - now.timeIntervalSince(started))
-        let doneKm = (drive.sample?.distance ?? 0) / 1000
-        return String(format: "%.1f / %.1f km · ", doneKm, profile.length / 1000) + "\(format(remaining)) left"
+        guard drive.startedAt != nil else { return drive.plan.summary }
+        let remaining = max(0, profile.duration - drive.elapsed(at: now))
+        let unit = usesMiles ? 1609.344 : 1000
+        let done = (drive.sample?.distance ?? 0) / unit
+        return String(format: "%.1f / %.1f %@ · ", done, profile.length / unit, usesMiles ? "mi" : "km")
+            + "\(format(remaining)) left"
+    }
+
+    private var usesMiles: Bool {
+        Locale.current.measurementSystem != .metric
     }
 
     private func format(_ seconds: TimeInterval) -> String {

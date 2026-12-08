@@ -113,6 +113,8 @@ struct RoutePlannerSheet: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            .onChange(of: start.map { [$0.latitude, $0.longitude] }) { _, _ in drivePlan = nil }
+            .onChange(of: end.map { [$0.latitude, $0.longitude] }) { _, _ in drivePlan = nil }
             .navigationTitle("Routes")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

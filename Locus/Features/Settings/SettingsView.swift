@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 struct SettingsView: View {
     @EnvironmentObject private var pairing: PairingStore
     @EnvironmentObject private var session: SpoofSession
+    @EnvironmentObject private var diagnostics: TunnelDiagnostics
     @Environment(\.dismiss) private var dismiss
 
     @State private var showImporter = false
@@ -78,6 +79,28 @@ struct SettingsView: View {
                     Button("Save tunnel IP") {
                         TunnelConfig.setTargetIP(tunnelIP)
                     }
+                    Button {
+                        TunnelConfig.setTargetIP(tunnelIP)
+                        Task { await diagnostics.check(session: session, pairing: pairing) }
+                    } label: {
+                        HStack {
+                            Label("Run connection check", systemImage: "stethoscope")
+                            Spacer()
+                            if diagnostics.isChecking {
+                                ProgressView()
+                            } else if let problem = diagnostics.problem {
+                                Text(problem.title)
+                                    .font(.caption)
+                                    .foregroundStyle(LocusTheme.statusWarn)
+                                    .multilineTextAlignment(.trailing)
+                            } else {
+                                Text("All good")
+                                    .font(.caption)
+                                    .foregroundStyle(LocusTheme.statusGood)
+                            }
+                        }
+                    }
+                    .disabled(diagnostics.isChecking)
                     Button {
                         if localDevVPNInstalled {
                             LocalDevVPN.openInstalled()
