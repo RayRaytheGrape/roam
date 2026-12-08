@@ -1,0 +1,73 @@
+name: Build
+
+on:
+  push:
+    branches: [roam]
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to publish the build log to the ci-results branch
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos
+
+      # Builds the committed Locus.xcodeproj as-is (no XcodeGen), so a broken
+      # project file shows up here too. No signing: sideloaders re-sign the IPA.
+      - name: Build (unsigned)
+        id: build
+        run: |
+          set -o pipefail
+          xcodebuild -project Locus.xcodeproj -target Locus -configuration Release \
+            -sdk iphoneos SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build.log
+
+      - name: Package IPA
+        if: steps.build.outcome == 'success'
+        run: |
+          mkdir Payload
+          cp -R build/Release-iphoneos/Locus.app Payload/
+          zip -qry Roam-unsigned.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        if: steps.build.outcome == 'success'
+        with:
+          name: Roam-unsigned-ipa
+          path: Roam-unsigned.ipa
+
+      - name: Publish build log to ci-results branch
+        if: always()
+        run: |
+          mkdir -p out
+          cp build.log out/build.log 2>/dev/null || echo "no build log" > out/build.log
+          grep -E "(error|warning): " out/build.log | sort -u > out/issues.txt || true
+          {
+            echo "commit: ${GITHUB_SHA}"
+            echo "result: ${{ steps.build.outcome }}"
+            echo "xcode: $(xcodebuild -version | head -1)"
+            echo "errors: $(grep -c ' error: ' out/issues.txt || true)"
+            echo "warnings: $(grep -c ' warning: ' out/issues.txt || true)"
+          } > out/summary.txt
+          cat out/summary.txt
+          cd out
+          git init -q -b ci-results
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -qm "Build ${GITHUB_SHA::7}: ${{ steps.build.outcome }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-results
