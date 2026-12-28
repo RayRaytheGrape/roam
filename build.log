@@ -1,0 +1,397 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Locus.xcodeproj -target Locus -configuration Release -sdk iphoneos SYMROOT=/Users/runner/work/roam/roam/build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    SDKROOT = iphoneos26.5
+    SYMROOT = /Users/runner/work/roam/roam/build
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Locus' in project 'Locus' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/roam/roam/AppIcon.icon /Users/runner/work/roam/roam/Locus/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 69743ce2e7330412d694c01bd5761fc6
+Build description path: /Users/runner/work/roam/roam/build/XCBuildData/69743ce2e7330412d694c01bd5761fc6.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/roam/roam/Locus.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/roam/roam/build
+    cd /Users/runner/work/roam/roam/Locus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/roam/roam/build
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus-b07ac163edc160919a2258169134ca97-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/roam/roam/Locus.xcodeproj
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus-b07ac163edc160919a2258169134ca97-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/roam/roam/Locus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/roam/roam/build/Release-iphoneos
+    cd /Users/runner/work/roam/roam/Locus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/roam/roam/build/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/roam/roam/build/ExplicitPrecompiledModules
+    cd /Users/runner/work/roam/roam/Locus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/roam/roam/build/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/roam/roam/build/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/roam/roam/Locus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/roam/roam/build/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus_const_extract_protocols.json (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.SwiftFileList (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.SwiftConstValuesFileList (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.LinkFileList (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-OutputFileMap.json (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus.hmap (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus.hmap
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus.DependencyStaticMetadataFileList (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus.DependencyMetadataFileList (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-project-headers.hmap (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-own-target-headers.hmap (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-generated-files.hmap (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-all-target-headers.hmap (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-all-non-framework-target-headers.hmap (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    write-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    /bin/mkdir -p /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app
+
+MkDir /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_output/thinned (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    /bin/mkdir -p /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_output/thinned
+
+MkDir /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_output/unthinned (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    /bin/mkdir -p /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/runner/work/roam/roam/AppIcon.icon /Users/runner/work/roam/roam/Locus/Resources/Assets.xcassets (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/roam/roam/AppIcon.icon /Users/runner/work/roam/roam/Locus/Resources/Assets.xcassets --compile /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --platform iphoneos --bundle-identifier dev.roam.app --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app /Users/runner/work/roam/roam/AppIcon.icon /Users/runner/work/roam/roam/Locus/Resources/Assets.xcassets (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/roam/roam/AppIcon.icon /Users/runner/work/roam/roam/Locus/Resources/Assets.xcassets --compile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --platform iphoneos
+2026-12-28 00:07:03.441 AssetCatalogSimulatorAgent[1502:9669] The filter 'CIPortraitEffectSpillCorrection' is not implemented in the bundle at /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreImage/PortraitFilters.cifilter.
+/* com.apple.actool.compilation-results */
+/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Locus normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Locus -O -whole-module-optimization @/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios18.0 -g -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/roam/roam/build/Release-iphoneos -I /Users/runner/work/roam/roam/Vendor/idevice -F /Users/runner/work/roam/roam/build/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-generated-files.hmap -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-own-target-headers.hmap -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-project-headers.hmap -Xcc -I/Users/runner/work/roam/roam/build/Release-iphoneos/include -Xcc -I/Users/runner/work/roam/roam/Vendor/idevice -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-Swift.h -working-directory /Users/runner/work/roam/roam -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation Locus normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Locus -O -whole-module-optimization @/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios18.0 -g -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/roam/roam/build/Release-iphoneos -I /Users/runner/work/roam/roam/Vendor/idevice -F /Users/runner/work/roam/roam/build/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-generated-files.hmap -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-own-target-headers.hmap -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-project-headers.hmap -Xcc -I/Users/runner/work/roam/roam/build/Release-iphoneos/include -Xcc -I/Users/runner/work/roam/roam/Vendor/idevice -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-Swift.h -working-directory /Users/runner/work/roam/roam -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/DeveloperToolsSupport-16RRQHWQPL3D6E7ZDE4R9QIEH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/ptrcheck-9GUQ4O3I0KODASPOMHH3ZVAIA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/SwiftShims-7U1DIK5EYTJH2CE6OVLXSTTMT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_AvailabilityInternal-4AEK8ZTN73LJG28QK4HE87B6B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/ptrauth-5VC4BL0MRUZEOSUS2TL3ODZPO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_DarwinFoundation1-3E6WDT16MJ3EEWLG79VBRITLW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_stddef-5GO2Y2D91AVUNR7J741R82QN7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_float-5H24K7M4QH5Y7A9R4HBYDYD4I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_SwiftConcurrencyShims-EEQWPXUMNH0CTG2YE16YJBPOD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/ExtensionFoundation-CTPU51R8ADS44POS6B9D4ERMG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_limits-9AQZ3ZPI2DHWU807J6E918N0I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_stdbool-5DQFERKZMR8U20PCKUTJI0KYV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_stdarg-D0WOWWPVBW1O8T8O3LAFSJ71P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_DarwinFoundation2-EWH9I56G2F1YXFZR3SXFUQ1ZJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_tgmath-EBMGCVDD6IBRW0AAYCIV2OGAL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/sys_types-4GIGL45479E56Y5LKAXT7JY3I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_stdint-65OJ6XKFYRCXRUENJIB9EKC2X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_DarwinFoundation3-8ABWMDBD8DR4JBYIJNRB76NQV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_intrinsics-5MLS5VQ5BXRGPOUMIZRG2QE5A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_stdatomic-44WG1DVB3R8DKMY0HODSZ5D8Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_inttypes-BFBSG5YY58BBWFYR3SS8EKC65.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Darwin-A5T75RBFHBBWFQECNHCHBXPSX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/simd-5LM7R0LUI66BANF8A13LGJ6FD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/ObjectiveC-BNOWGI0NAHL8UW4YGZYP17ZJS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/idevice-6IPTMDDL6AVCSFNJJR38ZWREI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/MachO-910WRRK4QPND0UPFF0AI31PJD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Spatial-83NS7TD1TFMQCDPH6CZC0CG6F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/os_object-4O36J02EAGKJBU00CPD6ZYU09.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/os_workgroup-3MU5C0D61L6LTSEA2SWTRXFTE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Dispatch-19GOREYN2ANCPMJ0Q5T3R8NK7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreFoundation-7ZW0VK1271Q4N79T46H7K4238.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/XPC-81D80JTM1CJS4WV2JU5KJ5CJ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/dnssd-18P7VO4PPX5L40VNVP0SED9HQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/os-5GER4ZV11N8VR59J80OJ6I0HG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CFNetwork-1MS9I9AEUTPJMFU5PE7TTTR62.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreAudioTypes-6QZDCMDZP0CSUIT0988NVAOXA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreGraphics-D7QFK7KD86LGAY78QRCBTRQ2D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Security-EY0V785FV2RH5HC1QTYG69ZGR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreAudio-BIAES1C6ZWXRTMVIWQ8TSNAP2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Foundation-GJO160FDG09C3US5FWQ74RUG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/ImageIO-1EXSP6V53G9319LOK5V71WM2H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreText-EZCX1ZJLRT4EZW7JGLRRXEFI0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreMIDI-ERP9AMQP1GJTU8T42B8U0QLGO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_LocationEssentials-7FLLF3E7PYZPWR7SQ3NCEWKU6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Network-42JVK5UJNA66OJ9N99P4HUIHA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreLocation-AO7KY9KH7JABRUCEE28Q19FUK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/UIUtilities-35CHKDBCLHSWFKBUDN0ZOO1SH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/UserNotifications-F5AFSTW5RO8D2QOIPG0H800VZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/AudioToolbox-5PIC6PC4OYC6TJF7T1SJ2I5RD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/IOSurface-8WJTCOWA2IIUBW4MMVMR59T47.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/DataDetection-EIYOVJSLE5NJBUAZO05N5OCWM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/OpenGLES-6GI480B1MR13EW74G1AX0P1VJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/NetworkExtension-7SER73EKKUVQJCXWGE55X0431.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreData-6BDXTCLEQ91GO0U7PF7MO9KV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/AVRouting-69LLXHYZ4SFM1254IBOT7TDO4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Symbols-6RQO8RYVS8A16MFGQVNVXNRP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/OSLog-95HI6UCAE2MRK38N41GMY8WMP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreTransferable-DPJUYNMHDOU30UYK0GHLU9WF5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Accessibility-C0M8UTKIFS8XELMMTIS06BME0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Metal-D1R7K9R7UZ3CTWD2FIAHA5QUP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/UniformTypeIdentifiers-HX6YMWU06BVM5HTOL0TTTB7T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/FileProvider-94VYQZRC4P1VPZY60GDQZQ14F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreVideo-ID91CSECXK7IPE0FM95JITTR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreImage-AJPSXZAUR8HRUVQ226PEP4LX0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/QuartzCore-4OCKF9A6SUSTV7IJGSXR9TOMD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreMedia-RZ306CZ02L9BL3YR9U487K8R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/SwiftUICore-7QBZ9NZE6YZXMKSBSVNDONATB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/UIKit-DE227402ZZQPM791GBAQ1SLCO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/MediaToolbox-7J5IHRLIX08I834IN92ZKTQHP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/AVFAudio-9DYT2TE1ZFYLMD8ZGOQHH72ZP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/AVFoundation-DKFF3D8N471FLDQ198N5AM7O0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/SwiftUI-DS2J1SDMB3CPWWJGKRR75WV2T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/MapKit-QBMMROKFWPH19A7D4LXED8QP.pcm
+
+SwiftCompile normal arm64 Compiling\ BackgroundKeepAlive.swift,\ DeviceTunnel.swift,\ JoystickPad.swift,\ LocalDevVPN.swift,\ LocationEngine.swift,\ LocusApp.swift,\ LocusEasterEggView.swift,\ MapDropPin.swift,\ MapHomeView.swift,\ PairOnDeviceService.swift,\ PairOnDeviceView.swift,\ PairableHostAdvertiser.swift,\ PairingDocumentPicker.swift,\ PairingStore.swift,\ RootView.swift,\ RouteBuilder.swift,\ DriveProfile.swift,\ DrivePlanner.swift,\ NetworkWatcher.swift,\ TunnelDiagnostics.swift,\ DriveStatusCard.swift,\ ProblemBannerView.swift,\ RoutePlannerSheet.swift,\ SavedPlace.swift,\ SettingsView.swift,\ SetupFlowView.swift,\ SilentAudioKeepAlive.swift,\ SpoofSession.swift,\ Theme.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/roam/roam/Locus/Engine/BackgroundKeepAlive.swift /Users/runner/work/roam/roam/Locus/Engine/DeviceTunnel.swift /Users/runner/work/roam/roam/Locus/Features/Joystick/JoystickPad.swift /Users/runner/work/roam/roam/Locus/Support/LocalDevVPN.swift /Users/runner/work/roam/roam/Locus/Engine/LocationEngine.swift /Users/runner/work/roam/roam/Locus/App/LocusApp.swift /Users/runner/work/roam/roam/Locus/Features/Settings/LocusEasterEggView.swift /Users/runner/work/roam/roam/Locus/Features/Map/MapDropPin.swift /Users/runner/work/roam/roam/Locus/Features/Map/MapHomeView.swift /Users/runner/work/roam/roam/Locus/Engine/PairOnDeviceService.swift /Users/runner/work/roam/roam/Locus/Features/Settings/PairOnDeviceView.swift /Users/runner/work/roam/roam/Locus/Engine/PairableHostAdvertiser.swift /Users/runner/work/roam/roam/Locus/Support/PairingDocumentPicker.swift /Users/runner/work/roam/roam/Locus/Engine/PairingStore.swift /Users/runner/work/roam/roam/Locus/Features/Map/RootView.swift /Users/runner/work/roam/roam/Locus/Engine/RouteBuilder.swift /Users/runner/work/roam/roam/Locus/Engine/DriveProfile.swift /Users/runner/work/roam/roam/Locus/Engine/DrivePlanner.swift /Users/runner/work/roam/roam/Locus/Engine/NetworkWatcher.swift /Users/runner/work/roam/roam/Locus/Support/TunnelDiagnostics.swift /Users/runner/work/roam/roam/Locus/Features/Routes/DriveStatusCard.swift /Users/runner/work/roam/roam/Locus/Features/Diagnostics/ProblemBannerView.swift /Users/runner/work/roam/roam/Locus/Features/Routes/RoutePlannerSheet.swift /Users/runner/work/roam/roam/Locus/Support/SavedPlace.swift /Users/runner/work/roam/roam/Locus/Features/Settings/SettingsView.swift /Users/runner/work/roam/roam/Locus/Features/Setup/SetupFlowView.swift /Users/runner/work/roam/roam/Locus/Engine/SilentAudioKeepAlive.swift /Users/runner/work/roam/roam/Locus/Engine/SpoofSession.swift /Users/runner/work/roam/roam/Locus/Support/Theme.swift /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreLocation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMedia.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/LightweightCodeRequirements.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ExtensionFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AudioToolbox.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/NetworkExtension.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/MapKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Synchronization.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMIDI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/GeoToolbox.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_MapKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Symbols-6RQO8RYVS8A16MFGQVNVXNRP.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_stdatomic-44WG1DVB3R8DKMY0HODSZ5D8Z.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreLocation-AO7KY9KH7JABRUCEE28Q19FUK.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/NetworkExtension-7SER73EKKUVQJCXWGE55X0431.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_intrinsics-5MLS5VQ5BXRGPOUMIZRG2QE5A.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Dispatch-19GOREYN2ANCPMJ0Q5T3R8NK7.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CFNetwork-1MS9I9AEUTPJMFU5PE7TTTR62.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/AudioToolbox-5PIC6PC4OYC6TJF7T1SJ2I5RD.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/ExtensionFoundation-CTPU51R8ADS44POS6B9D4ERMG.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_DarwinFoundation2-EWH9I56G2F1YXFZR3SXFUQ1ZJ.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/FileProvider-94VYQZRC4P1VPZY60GDQZQ14F.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/sys_types-4GIGL45479E56Y5LKAXT7JY3I.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/OSLog-95HI6UCAE2MRK38N41GMY8WMP.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/UserNotifications-F5AFSTW5RO8D2QOIPG0H800VZ.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_tgmath-EBMGCVDD6IBRW0AAYCIV2OGAL.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/simd-5LM7R0LUI66BANF8A13LGJ6FD.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/DataDetection-EIYOVJSLE5NJBUAZO05N5OCWM.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/OpenGLES-6GI480B1MR13EW74G1AX0P1VJ.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreVideo-ID91CSECXK7IPE0FM95JITTR.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreFoundation-7ZW0VK1271Q4N79T46H7K4238.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreMIDI-ERP9AMQP1GJTU8T42B8U0QLGO.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/idevice-6IPTMDDL6AVCSFNJJR38ZWREI.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/AVFAudio-9DYT2TE1ZFYLMD8ZGOQHH72ZP.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/ptrauth-5VC4BL0MRUZEOSUS2TL3ODZPO.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_stddef-5GO2Y2D91AVUNR7J741R82QN7.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/AVRouting-69LLXHYZ4SFM1254IBOT7TDO4.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Accessibility-C0M8UTKIFS8XELMMTIS06BME0.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/UIUtilities-35CHKDBCLHSWFKBUDN0ZOO1SH.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/os_object-4O36J02EAGKJBU00CPD6ZYU09.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_DarwinFoundation1-3E6WDT16MJ3EEWLG79VBRITLW.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Foundation-GJO160FDG09C3US5FWQ74RUG.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_stdint-65OJ6XKFYRCXRUENJIB9EKC2X.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_LocationEssentials-7FLLF3E7PYZPWR7SQ3NCEWKU6.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_DarwinFoundation3-8ABWMDBD8DR4JBYIJNRB76NQV.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreTransferable-DPJUYNMHDOU30UYK0GHLU9WF5.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_AvailabilityInternal-4AEK8ZTN73LJG28QK4HE87B6B.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Metal-D1R7K9R7UZ3CTWD2FIAHA5QUP.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/ptrcheck-9GUQ4O3I0KODASPOMHH3ZVAIA.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/ImageIO-1EXSP6V53G9319LOK5V71WM2H.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/XPC-81D80JTM1CJS4WV2JU5KJ5CJ4.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/QuartzCore-4OCKF9A6SUSTV7IJGSXR9TOMD.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreMedia-RZ306CZ02L9BL3YR9U487K8R.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/MapKit-QBMMROKFWPH19A7D4LXED8QP.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/MediaToolbox-7J5IHRLIX08I834IN92ZKTQHP.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/ObjectiveC-BNOWGI0NAHL8UW4YGZYP17ZJS.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/UniformTypeIdentifiers-HX6YMWU06BVM5HTOL0TTTB7T.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Darwin-A5T75RBFHBBWFQECNHCHBXPSX.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreData-6BDXTCLEQ91GO0U7PF7MO9KV.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_inttypes-BFBSG5YY58BBWFYR3SS8EKC65.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/SwiftShims-7U1DIK5EYTJH2CE6OVLXSTTMT.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/SwiftUI-DS2J1SDMB3CPWWJGKRR75WV2T.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/dnssd-18P7VO4PPX5L40VNVP0SED9HQ.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Spatial-83NS7TD1TFMQCDPH6CZC0CG6F.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/UIKit-DE227402ZZQPM791GBAQ1SLCO.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/MachO-910WRRK4QPND0UPFF0AI31PJD.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_limits-9AQZ3ZPI2DHWU807J6E918N0I.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_stdbool-5DQFERKZMR8U20PCKUTJI0KYV.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/os-5GER4ZV11N8VR59J80OJ6I0HG.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_float-5H24K7M4QH5Y7A9R4HBYDYD4I.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/os_workgroup-3MU5C0D61L6LTSEA2SWTRXFTE.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreAudio-BIAES1C6ZWXRTMVIWQ8TSNAP2.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Security-EY0V785FV2RH5HC1QTYG69ZGR.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreText-EZCX1ZJLRT4EZW7JGLRRXEFI0.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_SwiftConcurrencyShims-EEQWPXUMNH0CTG2YE16YJBPOD.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreImage-AJPSXZAUR8HRUVQ226PEP4LX0.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/DeveloperToolsSupport-16RRQHWQPL3D6E7ZDE4R9QIEH.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/Network-42JVK5UJNA66OJ9N99P4HUIHA.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreGraphics-D7QFK7KD86LGAY78QRCBTRQ2D.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/SwiftUICore-7QBZ9NZE6YZXMKSBSVNDONATB.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/_Builtin_stdarg-D0WOWWPVBW1O8T8O3LAFSJ71P.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/AVFoundation-DKFF3D8N471FLDQ198N5AM7O0.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/CoreAudioTypes-6QZDCMDZP0CSUIT0988NVAOXA.pcm /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules/IOSurface-8WJTCOWA2IIUBW4MMVMR59T47.pcm /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-dependencies-1.json (in target 'Locus' from project 'Locus')
+CompileSwift normal arm64 (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    
+/Users/runner/work/roam/roam/Locus/Engine/PairOnDeviceService.swift:62:22: warning: call to main actor-isolated static method 'runBlockingAccept(outputPath:box:)' in a synchronous nonisolated context
+                Self.runBlockingAccept(outputPath: outputPath, box: box)
+                     ^
+/Users/runner/work/roam/roam/Locus/Engine/PairOnDeviceService.swift:188:25: note: calls to static method 'runBlockingAccept(outputPath:box:)' from outside of its actor context are implicitly asynchronous
+    private static func runBlockingAccept(outputPath: String, box: PairCallbackBox) {
+                        ^
+
+LinkAssetCatalog /Users/runner/work/roam/roam/AppIcon.icon /Users/runner/work/roam/roam/Locus/Resources/Assets.xcassets (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-linkAssetCatalog --thinned /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app --plist-output /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Assets.car (in target 'Locus' from project 'Locus')
+note: Emplaced /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/AppIcon76x76@2x~ipad.png (in target 'Locus' from project 'Locus')
+note: Emplaced /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/AppIcon60x60@2x.png (in target 'Locus' from project 'Locus')
+
+ProcessInfoPlistFile /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Info.plist /Users/runner/work/roam/roam/Locus/Resources/Info.plist (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-infoPlistUtility /Users/runner/work/roam/roam/Locus/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Compiling BackgroundKeepAlive.swift, DeviceTunnel.swift, JoystickPad.swift, LocalDevVPN.swift, LocationEngine.swift, LocusApp.swift, LocusEasterEggView.swift, MapDropPin.swift, MapHomeView.swift, PairOnDeviceService.swift, PairOnDeviceView.swift, PairableHostAdvertiser.swift, PairingDocumentPicker.swift, PairingStore.swift, RootView.swift, RouteBuilder.swift, DriveProfile.swift, DrivePlanner.swift, NetworkWatcher.swift, TunnelDiagnostics.swift, DriveStatusCard.swift, ProblemBannerView.swift, RoutePlannerSheet.swift, SavedPlace.swift, SettingsView.swift, SetupFlowView.swift, SilentAudioKeepAlive.swift, SpoofSession.swift, Theme.swift, GeneratedAssetSymbols.swift (in target 'Locus' from project 'Locus')
+
+SwiftDriver\ Compilation\ Requirements Locus normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Locus -O -whole-module-optimization @/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios18.0 -g -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/roam/roam/build/Release-iphoneos -I /Users/runner/work/roam/roam/Vendor/idevice -F /Users/runner/work/roam/roam/build/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/roam/roam/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-generated-files.hmap -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-own-target-headers.hmap -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus-project-headers.hmap -Xcc -I/Users/runner/work/roam/roam/build/Release-iphoneos/include -Xcc -I/Users/runner/work/roam/roam/Vendor/idevice -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-Swift.h -working-directory /Users/runner/work/roam/roam -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/Locus-Swift.h /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-Swift.h (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-Swift.h -o /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/DerivedSources/Locus-Swift.h
+
+Copy /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.swiftmodule (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.swiftmodule /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.swiftdoc (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.swiftdoc /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.abi.json (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.abi.json /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.swiftsourceinfo (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.swiftsourceinfo /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Locus normal (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/roam/roam/build/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/roam/roam/build/Release-iphoneos -L/Users/runner/work/roam/roam/Vendor/idevice -F/Users/runner/work/roam/roam/build/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/roam/roam/build/Release-iphoneos -filelist /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.swiftmodule @/Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus-linker-args.resp -lidevice_ffi -lc++ -lz -lidevice_ffi -lc++ -lz -o /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Locus
+/Users/runner/work/roam/roam/Locus.xcodeproj: Locus: ld: warning: ignoring duplicate libraries: '-lc++', '-lidevice_ffi', '-lz'
+
+CopySwiftLibs /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Locus --scan-folder /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Frameworks --scan-folder /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/PlugIns --scan-folder /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/SystemExtensions --scan-folder /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.bRU4Sd/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.bRU4Sd/Metal.xctoolchain --module-name Locus --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier dev.roam.app --output /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app --target-triple arm64-apple-ios18.0 --binary-file /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Locus --dependency-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus_dependency_info.dat --stringsdata-file /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.SwiftFileList --metadata-file-list /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Objects-normal/arm64/Locus.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-28 00:07:25.308 appintentsmetadataprocessor[2350:10551] Starting appintentsmetadataprocessor export
+2026-12-28 00:07:25.325 appintentsmetadataprocessor[2350:10551] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app.dSYM /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Locus (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Locus -o /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app.dSYM
+
+AppIntentsSSUTraining (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Info.plist --temp-dir-path /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/ssu --bundle-id dev.roam.app --product-path /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app --extracted-metadata-path /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Metadata.appintents --metadata-file-list /Users/runner/work/roam/roam/build/Locus.build/Release-iphoneos/Locus.build/Locus.DependencyMetadataFileList --source-file /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app/Info.plist --archive-ssu-assets
+2026-12-28 00:07:25.382 appintentsnltrainingprocessor[2351:10557] Parsing options for appintentsnltrainingprocessor
+2026-12-28 00:07:25.383 appintentsnltrainingprocessor[2351:10557] Starting AppIntents SSU YAML Generation
+2026-12-28 00:07:25.390 appintentsnltrainingprocessor[2351:10557] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-RegisterExecutionPolicyException /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app
+
+Validate /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    builtin-validationUtility /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app (in target 'Locus' from project 'Locus')
+    cd /Users/runner/work/roam/roam
+    /usr/bin/touch -c /Users/runner/work/roam/roam/build/Release-iphoneos/Locus.app
+
+** BUILD SUCCEEDED **
+
