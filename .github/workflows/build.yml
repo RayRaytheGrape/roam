@@ -51,6 +51,16 @@ jobs:
           name: Roam-unsigned-ipa
           path: Roam-unsigned.ipa
 
+      - name: Publish IPA release
+        if: steps.build.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ios-latest --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create ios-latest Roam-unsigned.ipa --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Roam (build ${{ github.run_number }})" \
+            --notes "Unsigned IPA. Sideload with SideStore, AltStore or Sideloadly."
+      
       - name: Publish build log to ci-results branch
         if: always()
         run: |
